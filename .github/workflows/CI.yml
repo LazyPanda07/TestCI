@@ -11,15 +11,17 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Enable CL
-        uses: ilammy/msvc-dev-cmd@v1.13.0
+      - name: Install Flutter
+        run: |
+          Invoke-WebRequest -Uri https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.3-stable.zip -OutFile flutter.zip
+          Expand-Archive -Path flutter.zip -DestinationPath flutter -Force
 
-      - name: ml64
+      - name: Extend PATH
         shell: bash
-        run: which ml64
+        run: echo "$(pwd)/flutter/bin" >> "${GITHUB_PATH}"
 
-      - name: cl
-        run: where cl
+      - name: Print Flutter version
+        run: flutter --version
 
       - run: echo "Hello"
 
@@ -28,19 +30,3 @@ jobs:
     
     steps:
       - run: echo "Hello"
-
-  test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: Ardour/ardour
-          ref: 9.8
-
-      - name: Install dependencies
-        run: sudo apt update && sudo apt install -y libboost-all-dev
-
-      - name: Build
-        run: ./waf configure
-      
