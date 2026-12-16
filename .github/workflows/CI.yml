@@ -18,7 +18,7 @@ jobs:
 
       - name: Extend PATH
         shell: bash
-        run: echo "$(pwd)/flutter/bin" >> "${GITHUB_PATH}"
+        run: echo "$(pwd -W)/flutter/bin" >> "${GITHUB_PATH}"
 
       - name: Print Flutter version
         run: flutter --version
