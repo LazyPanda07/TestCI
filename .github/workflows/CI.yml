@@ -20,9 +20,7 @@ jobs:
         shell: bash
         run: |
           echo "$(pwd)/flutter/bin" >> "${GITHUB_PATH}"
-          echo ${GITHUB_PATH}
-          echo ${PATH}
-          ls "$(pwd)/flutter/bin"
+          ls -al
 
       - name: Print Flutter version
         run: flutter --version
