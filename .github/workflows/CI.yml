@@ -16,8 +16,14 @@ jobs:
           repository: tporadowski/redis
           ref: win-8.10
 
-      - name: Check Clang
-        run: clang --verision
+      - name: Build
+        shell: bash
+        run: |
+          mkdir build
+          cd build
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=install-dir -DCMAKE_CXX_COMPILER=$(which clang++) -DCMAKE_CC_COMPILER=$(which clang) -G "Ninja" ..
+          cmake --build . -j
+          cmake --install .
 
   windows-test-job:
     runs-on: windows-latest
