@@ -7,22 +7,22 @@ on:
 
 
 jobs:
+  windows-aarch64-job:
+    runs-ons: windows-11-arm
+
+    steps:
+      - uses: actions/checkout@v7
+        with: 
+          repository: tporadowski/redis
+          ref: win-8.10
+
+      - run: Check Clang
+        run: clang --verision
+
   windows-test-job:
     runs-on: windows-latest
 
     steps:
-      - name: Install Flutter
-        run: |
-          Invoke-WebRequest -Uri https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.3-stable.zip -OutFile flutter.zip
-          Expand-Archive -Path flutter.zip -DestinationPath . -Force
-
-      - name: Extend PATH
-        shell: bash
-        run: echo "$(pwd -W)/flutter/bin" >> "${GITHUB_PATH}"
-
-      - name: Print Flutter version
-        run: flutter --version
-
       - run: echo "Hello"
 
   linux-test-job:
