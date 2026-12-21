@@ -16,7 +16,7 @@ jobs:
           repository: tporadowski/redis
           ref: win-8.10
 
-      - run: Check Clang
+      - name: Check Clang
         run: clang --verision
 
   windows-test-job:
