@@ -8,7 +8,7 @@ on:
 
 jobs:
   windows-aarch64-job:
-    runs-ons: windows-11-arm
+    runs-on: windows-11-arm
 
     steps:
       - uses: actions/checkout@v7
