@@ -36,6 +36,13 @@ jobs:
           Invoke-WebRequest -Uri https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip -OutFile flutter.zip
           Expand-Archive -Path flutter.zip -DestinationPath . -Force
 
+      - name: Flutter info
+        run: |
+          echo $env:PROCESSOR_ARCHITECTURE
+          dart --version
+          flutter --version
+          flutter doctor -v
+
       - name: Extend PATH
         shell: bash
         run: echo "$(pwd -W)/flutter/bin" >> "${GITHUB_PATH}"
