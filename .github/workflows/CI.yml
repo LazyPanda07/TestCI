@@ -7,14 +7,16 @@ on:
 
 
 jobs:
-  windows-aarch64-job:
-    runs-on: windows-11-arm
+  windows-test-job:
+    runs-on: windows-latest
 
     steps:
       - run: echo "Hello"
 
-  windows-test-job:
-    runs-on: windows-latest
+  windows-aarch64-job:
+    runs-on: windows-11-arm
+    env:
+      FLUTTER_VERSION: 3.50.4
 
     steps:
       - run: echo "Hello"
