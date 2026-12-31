@@ -25,7 +25,7 @@ jobs:
         with: 
           repository: LazyPanda07/WebFramework
           ref: dev
-          submodules: true
+          submodules: recursive
       
       - uses: ilammy/msvc-dev-cmd@v1.13.0
 
