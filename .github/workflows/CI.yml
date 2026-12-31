@@ -28,6 +28,8 @@ jobs:
           submodules: recursive
       
       - uses: ilammy/msvc-dev-cmd@v1.13.0
+        with:
+          arch: arm64
 
       - name: Install Flutter
         run: |
@@ -81,6 +83,7 @@ jobs:
         with:
           name: WindowsFlutterSample
           path: API/web_framework_flutter_api/example/build/windows/arm64/runner/Release/
+
 
   linux-test-job:
     runs-on: ubuntu-latest
