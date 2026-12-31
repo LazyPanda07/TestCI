@@ -11,25 +11,74 @@ jobs:
     runs-on: windows-11-arm
 
     steps:
-      - uses: actions/checkout@v7
-        with: 
-          repository: tporadowski/redis
-          ref: win-8.10
-
-      - name: Build
-        shell: bash
-        run: |
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=install-dir -DBUILD_TLS=OFF -G "Ninja" ..
-          cmake --build . -j
-          cmake --install .
+      - run: echo "Hello"
 
   windows-test-job:
     runs-on: windows-latest
 
     steps:
       - run: echo "Hello"
+
+      - uses: actions/checkout@v7
+        with: 
+          repository: LazyPanda07/WebFramework
+          ref: dev
+          submodules: true
+      
+      - uses: ilammy/msvc-dev-cmd@v1.13.0
+
+      - name: Install Flutter
+        run: |
+          Invoke-WebRequest -Uri https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip -OutFile flutter.zip
+          Expand-Archive -Path flutter.zip -DestinationPath . -Force
+
+      - name: Extend PATH
+        shell: bash
+        run: echo "$(pwd -W)/flutter/bin" >> "${GITHUB_PATH}"
+
+      - name: Build
+        shell: bash
+        run: |
+          mkdir Windows
+          mkdir build
+          cd build
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../WebFrameworkLibrary -G "Ninja" ..
+          cmake --build . -j
+          cmake --install .
+
+      - name: Build samples
+        shell: bash
+        run: |
+          cd samples
+          mkdir build
+          cd build
+          cmake -DCMAKE_BUILD_TYPE=Release -G "Ninja" ..
+          cmake --build . -j
+          cmake --install .
+          mv samples/build/bin/* Windows
+
+      - name: Move assets
+        shell: bash
+        run: |
+            mkdir -p API/web_framework_flutter_api/example/assets/configs
+            mkdir -p API/web_framework_flutter_api/example/assets/executors
+            mv Windows/configs/*.json API/web_framework_flutter_api/example/assets/configs
+            mv Windows/executors/*.* API/web_framework_flutter_api/example/assets/executors
+
+      - name: Build
+        working-directory: API/web_framework_flutter_api/example
+        shell: bash
+        run: flutter build windows --release
+
+      - name: Move WebFramework
+        shell: bash
+        run: mv Windows/*.dll API/web_framework_flutter_api/example/build/windows/arm64/runner/Release/
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: WindowsFlutterSample
+          path: API/web_framework_flutter_api/example/build/windows/arm64/runner/Release/
 
   linux-test-job:
     runs-on: ubuntu-latest
