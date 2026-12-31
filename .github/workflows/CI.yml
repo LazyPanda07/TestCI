@@ -76,7 +76,7 @@ jobs:
       - name: Build
         working-directory: API/web_framework_flutter_api/example
         shell: bash
-        run: flutter build windows --release
+        run: flutter build windows --release --target-platform windows-arm64
 
       - name: Move WebFramework
         shell: bash
