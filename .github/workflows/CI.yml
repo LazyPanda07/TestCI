@@ -59,7 +59,11 @@ jobs:
           cmake -DCMAKE_BUILD_TYPE=Release -G "Ninja" ..
           cmake --build . -j
           cmake --install .
-          mv samples/build/bin/* Windows
+          
+
+      - name: Move samples
+        shell: bash
+        run: mv samples/build/bin/* Windows
 
       - name: Move assets
         shell: bash
